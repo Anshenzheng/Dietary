@@ -1,0 +1,252 @@
+.message-input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border-top: 1px solid #e9ecef;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  width: 100%; // 确保容器占满宽度
+  box-sizing: border-box; // 确保padding不会影响总宽度
+}
+
+.input-field {
+  width: 100%;
+  min-width: 100%; // 强制最小宽度
+  flex: 1; // 让输入框占据可用空间
+  
+  ::ng-deep {
+    .mat-mdc-form-field-subscript-wrapper {
+      height: 0;
+    }
+    
+    .mat-mdc-form-field-bottom-align {
+      min-height: 0;
+    }
+    
+    .mat-mdc-text-field-wrapper {
+      background: #f8f9fa;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      width: 100%; // 确保包装器占满宽度
+      
+      &:hover {
+        background: #e9ecef;
+      }
+      
+      &.mat-focused {
+        background: white;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+      }
+    }
+    
+    .mat-mdc-form-field-focus-overlay {
+      background: transparent;
+    }
+    
+    .mat-mdc-form-field-infix {
+      padding: 12px 16px; // 增加左右内边距
+      min-height: auto;
+      width: 100%; // 确保内容区域占满宽度
+      box-sizing: border-box;
+      padding-top: 2em !important; // 为标签留出更多空间，使用!important
+    }
+    
+    .mat-mdc-input-element {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #333;
+      padding-left: 8px; // 增加输入文本的左侧内边距
+      width: 100%; // 确保输入元素占满宽度
+      box-sizing: border-box;
+      
+      &::placeholder {
+        color: #adb5bd;
+        opacity: 1;
+      }
+    }
+    
+    .mat-mdc-form-field-hint {
+      color: #6c757d;
+      font-size: 12px;
+    }
+    
+    // 强制标签始终保持在输入框上方，使用!important覆盖所有状态
+    .mat-mdc-form-field-label {
+      transform: translateY(-2em) scale(0.75) !important;
+      transform-origin: left top !important;
+      transition: none !important; // 禁用动画
+      color: #6c757d !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      z-index: 10 !important;
+      
+      // 覆盖所有可能的状态
+      &.mat-mdc-form-field-label-animated,
+      &.mat-mdc-form-field-label-animated.mat-mdc-form-field-label-animated,
+      &.mat-mdc-form-field-label-animated.mat-mdc-form-field-label-animated.mat-mdc-form-field-label-animated {
+        transform: translateY(-2em) scale(0.75) !important;
+      }
+    }
+    
+    // 确保标签包装器位置正确
+    .mat-mdc-form-field-label-wrapper {
+      top: -0.5em !important;
+      padding-top: 0.5em !important;
+      z-index: 10 !important;
+      position: relative !important;
+    }
+    
+    // 确保整个表单字段占满宽度
+    .mat-mdc-form-field {
+      width: 100%;
+      display: block;
+    }
+    
+    // 强制覆盖所有可能的标签状态
+    .mat-mdc-form-field-label,
+    .mat-mdc-form-field-label.mat-mdc-form-field-label-animated,
+    .mat-mdc-form-field-label.mat-mdc-form-field-label-animated.mat-mdc-form-field-label-animated,
+    .mat-mdc-form-field:not(.mat-focused) .mat-mdc-form-field-label,
+    .mat-mdc-form-field.mat-focused .mat-mdc-form-field-label {
+      transform: translateY(-2em) scale(0.75) !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+    }
+  }
+}
+
+.input-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.clear-button {
+  color: #6c757d;
+  transition: all 0.3s ease;
+  
+  &:hover:not(:disabled) {
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.send-button {
+  min-width: 100px;
+  height: 48px;
+  border-radius: 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .mat-icon {
+    margin-right: 8px;
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .message-input-container {
+    padding: 16px;
+  }
+  
+  .input-actions {
+    flex-direction: column;
+    align-items: stretch;
+    
+    .send-button {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .message-input-container {
+    padding: 12px;
+  }
+  
+  .input-field {
+    ::ng-deep {
+      .mat-mdc-form-field-infix {
+        padding: 8px 0;
+      }
+      
+      .mat-mdc-input-element {
+        font-size: 14px;
+      }
+    }
+  }
+  
+  .send-button {
+    height: 44px;
+    font-size: 14px;
+    
+    .mat-icon {
+      margin-right: 4px;
+    }
+  }
+}
+
+// 深色主题支持
+@media (prefers-color-scheme: dark) {
+  .message-input-container {
+    background: #2d3748;
+    border-top-color: #4a5568;
+  }
+  
+  .input-field {
+    ::ng-deep {
+      .mat-mdc-text-field-wrapper {
+        background: #4a5568;
+        
+        &:hover {
+          background: #718096;
+        }
+        
+        &.mat-focused {
+          background: #2d3748;
+        }
+      }
+      
+      .mat-mdc-input-element {
+        color: #e2e8f0;
+        
+        &::placeholder {
+          color: #a0aec0;
+        }
+      }
+      
+      .mat-mdc-form-field-hint {
+        color: #a0aec0;
+      }
+    }
+  }
+}
